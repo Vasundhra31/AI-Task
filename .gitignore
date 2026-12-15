@@ -1,0 +1,4 @@
+
+# Local environment files
+InvenTree/contrib/container/.env
+InvenTree/contrib/container/docker.dev.env
