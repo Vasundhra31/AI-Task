@@ -1,66 +1,136 @@
-# Vision Guard
 
-A computer vision project that detects people in CCTV footage using Python and YOLO11n.
+# 🛡️ Vision Guard
+
+An AI-powered CCTV person detection system built using Python, YOLO11n, OpenCV and Streamlit.
+
+Vision Guard analyzes CCTV footage, detects people using artificial intelligence, draws bounding boxes around detected persons, and generates a processed video.
 
 ## Features
-- CCTV video input
-- Person detection
-- Bounding boxes around detected people
-- CPU-based inference
-- Processed video output
 
-## Technologies
+- Upload CCTV videos through a web dashboard.
+- AI-powered person detection using YOLO11n.
+- Bounding boxes around detected persons.
+- Adjustable detection confidence.
+- CPU-based video processing.
+- Processed video preview directly on the dashboard.
+- Download processed videos in MP4 format.
+- Command-line video processing support.
+
+## Technologies Used
+
 - Python 3.12
-- YOLO11n (Ultralytics)
+- YOLO11n
+- Ultralytics
 - OpenCV
-- PyTorch CPU
+- PyTorch (CPU)
+- Streamlit
+- FFmpeg
+
+## Project Structure
+
+```text
+Vision-Guard/
+├── app.py
+├── src/
+│   └── detect.py
+├── input/
+├── output/
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## Installation
 
-Create virtual environment:
+Clone the repository and enter the project directory.
 
-    python3.12 -m venv .venv
-    source .venv/bin/activate
+Create a virtual environment:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
 
 Install CPU-only PyTorch:
 
-    pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```
 
-Install dependencies:
+Install project dependencies:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
-## Run
+Install FFmpeg if it is not already available.
 
-Place your video in the input folder.
+## Run the Web Dashboard
 
-    python src/detect.py
+Start Vision Guard:
 
-Use a different video:
+```bash
+streamlit run app.py
+```
 
-    python src/detect.py --input input/your_video.mp4
+Open the dashboard in your browser.
 
-Change confidence:
+1. Upload a CCTV video.
+2. Adjust the detection confidence.
+3. Click Start Person Detection.
+4. View the processed video with bounding boxes.
+5. Download the processed video.
 
-    python src/detect.py --confidence 0.50
+## Run Using Command Line
+
+Place your CCTV video inside the input folder.
+
+Run:
+
+```bash
+python src/detect.py
+```
+
+Use a different input video:
+
+```bash
+python src/detect.py --input input/your_video.mp4
+```
+
+Change detection confidence:
+
+```bash
+python src/detect.py --confidence 0.50
+```
 
 ## Output
 
 Processed videos are saved in:
 
-    output/person_detection/
+```text
+output/person_detection/
+output/dashboard/
+```
 
-## Current Status
+## Current Project Status
+
 - [x] Environment setup
 - [x] YOLO11n integration
 - [x] Person detection
 - [x] Bounding box generation
-- [x] Video output
-- [x] Streaming inference
+- [x] CCTV video processing
+- [x] Streamlit web dashboard
+- [x] Processed video playback
+- [x] MP4 video download
 
 ## Future Improvements
-- Live CCTV support
-- Multiple cameras
+
+- Live CCTV camera integration
+- Multiple camera monitoring
 - Person counting
-- Web monitoring dashboard
 - Detection event logging
+- Real-time monitoring and alerts
+
+## Author
+
+Developed as a computer vision project using Python and AI.
