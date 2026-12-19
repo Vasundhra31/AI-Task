@@ -1,4 +1,16 @@
-
 # Local environment files
 InvenTree/contrib/container/.env
 InvenTree/contrib/container/docker.dev.env
+
+# Paperless sensitive environment files
+Paperless-ngx/paperless-setup/.env
+Paperless-ngx/paperless-setup/docker-compose.env
+Paperless-ngx/docker/compose/.env
+
+# Paperless local data
+Paperless-ngx/paperless-setup/consume/
+Paperless-ngx/paperless-setup/export/
+
+# Paperless setup local secrets
+Paperless-ngx-Setup/.env
+Paperless-ngx-Setup/docker-compose.env
