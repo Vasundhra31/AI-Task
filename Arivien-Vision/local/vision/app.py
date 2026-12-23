@@ -43,6 +43,28 @@ import health
 import vault
 
 HERE = Path(__file__).parent
+
+def engine_headers(extra=None):
+    headers = dict(extra or {})
+    password = os.environ.get("DASHBOARD_PASSWORD", "")
+
+    if not password:
+        env_file = Path(__file__).resolve().parents[2] / ".env"
+        try:
+            for line in env_file.read_text(encoding="utf-8").splitlines():
+                if line.startswith("DASHBOARD_PASSWORD="):
+                    password = line.split("=", 1)[1]
+                    break
+        except OSError:
+            pass
+
+    if password:
+        token = base64.b64encode(f"admin:{password}".encode()).decode()
+        headers["Authorization"] = f"Basic {token}"
+
+    return headers
+
+
 BROWSER_WEBCAM = "browser-webcam"
 ap = argparse.ArgumentParser()
 ap.add_argument("--home", type=Path, default=Path.home() / "arivien-webcam")
@@ -597,8 +619,9 @@ def engine_loop():
     seen, mark = None, None
     while True:
         try:
-            with urllib.request.urlopen(args.engine + "/api/status", timeout=3) as r:
-                s = json.load(r)
+            r = urllib.request.Request(args.engine + "/api/status", headers=engine_headers())
+            with urllib.request.urlopen(r, timeout=3) as response:
+                s = json.load(response)
             ids = {a["id"] for a in s["active"]}
             for a in s["active"]:
                 rule = RULE.match(a["rule_id"])
@@ -1520,7 +1543,7 @@ def clip_file(i, ext):
 
 @web.post("/api/ack")
 def ack():
-    r = urllib.request.Request(args.engine + "/api/ack", method="POST", headers={"X-Arivien-Action": "1"})
+    r = urllib.request.Request(args.engine + "/api/ack", method="POST", headers=engine_headers({"X-Arivien-Action": "1"}))
     urllib.request.urlopen(r, timeout=5).read()
     return jsonify(ok=True)
 
